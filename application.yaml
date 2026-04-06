@@ -3,8 +3,6 @@ kind: Application
 metadata:
   name: my-app
   namespace: argocd # Must be the namespace where ArgoCD is installed
-  finalizers:
-    - resources-finalizer.argocd.argoproj.io # Enables cascading delete
 spec:
   project: default # The project the app belongs to
   source:
