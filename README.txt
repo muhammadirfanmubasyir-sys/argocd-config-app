@@ -65,3 +65,21 @@ service "nginx-service" deleted from nginx namespace
 
 $ kubectl delete ns nginx
 namespace "nginx" deleted
+
+$ kubectl apply -f application.yaml (ONLY ONCE!)
+
+$ kubectl get pod -n argocd-nginx-demo
+NAME                                READY   STATUS    RESTARTS   AGE
+nginx-deployment-59f86b59ff-cffgx   1/1     Running   0          4m20s
+
+$ kubectl get svc -n argocd-nginx-demo
+NAME            TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+nginx-service   LoadBalancer   10.96.255.72   <pending>     80:32267/TCP   4m24s
+
+$ kubectl port-forward svc/nginx-service -n argocd-nginx-demo 8080:80 --address=0.0.0.0
+Forwarding from 0.0.0.0:8080 -> 80
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
+Handling connection for 8080
