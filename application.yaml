@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-app
+  namespace: argocd # Must be the namespace where ArgoCD is installed
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io # Enables cascading delete
+spec:
+  project: default # The project the app belongs to
+  source:
+    repoURL: 'https://github.com/muhammadirfanmubasyir-sys/argocd-config-app.git'
+    targetRevision: HEAD # Git branch, tag, or commit
+    path: dev # Path within the repository
+  destination:
+    server: 'https://kubernetes.default.svc' # Target cluster URL
+    namespace: argocd-nginx-demo # Target namespace for resources
+  syncPolicy:
+    automated: # Automatically sync when Git changes
+      prune: true # Delete resources no longer in Git
+      selfHeal: true # Re-deploy if cluster state drifts
+    syncOptions:
+      - CreateNamespace=true # Create target namespace if missing
